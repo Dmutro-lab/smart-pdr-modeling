@@ -1,0 +1,26 @@
+
+@startuml use-case-diagram
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Учень" as Student
+actor "Адміністратор" as Admin
+actor "Ресурс тестових\nпитань ГСЦ МВС" as MVS <<system>>
+
+rectangle "Smart PDR" {
+  usecase "Вивчати правила\nдорожнього руху" as UC1
+  usecase "Проходити тест" as UC2
+  usecase "Переглядати\nпрогрес навчання" as UC3
+  usecase "Керувати навчальними\nматеріалами" as UC4
+  usecase "Керувати питаннями\nта тестами" as UC5
+}
+
+Student -- UC1
+Student -- UC2
+Student -- UC3
+
+Admin -- UC4
+Admin -- UC5
+
+MVS -- UC5
+@enduml
